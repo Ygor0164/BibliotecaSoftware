@@ -1,0 +1,86 @@
+# Sistema de Gerenciamento de Biblioteca
+
+## 1. Objetivo
+
+Desenvolver um sistema para gerenciar o cadastro e o empréstimo de livros de uma biblioteca, tornando o controle mais organizado e evitando erros nas operações.
+
+---
+
+## 2. Usuários do Sistema
+
+- Bibliotecário
+
+---
+
+## 3. Problemas Identificados
+
+- Falta de organização no controle dos livros.
+- Dificuldade em acompanhar livros disponíveis e emprestados.
+- Controle manual sujeito a erros.
+
+---
+
+## 4. Requisitos Funcionais
+
+RF01 - Permitir cadastrar um novo livro.
+
+RF02 - Permitir remover um livro.
+
+RF03 - Permitir emprestar um livro.
+
+RF04 - Permitir devolver um livro.
+
+RF05 - Permitir listar todos os livros cadastrados.
+
+RF06 - Permitir listar apenas os livros disponíveis.
+
+RF07 - Permitir listar apenas os livros emprestados.
+
+RF08 - Permitir pesquisar um livro pelo título.
+
+---
+
+## 5. Requisitos Não Funcionais
+
+RNF01 - O sistema deve ser executado em ambiente desktop utilizando Java.
+
+RNF02 - O sistema deve armazenar os dados em memória utilizando ArrayList.
+
+RNF03 - O sistema deve utilizar Programação Orientada a Objetos.
+
+RNF04 - O sistema deve apresentar um menu interativo no terminal.
+
+---
+
+## 6. Regras de Negócio
+
+RN01 - O título do livro é obrigatório.
+
+RN02 - O autor do livro é obrigatório.
+
+RN03 - O ano de publicação deve ser maior ou igual a 1500.
+
+RN04 - Não permitir o cadastro de dois livros com o mesmo título.
+
+RN05 - Não permitir remover um livro que não esteja cadastrado.
+
+RN06 - Não permitir emprestar um livro que já esteja emprestado.
+
+RN07 - Não permitir devolver um livro que já esteja disponível.
+
+---
+
+## 7. Entidade Principal
+
+- livros : ArrayList<Livro>
+
+----------------------------
+
+Livro
+
+- titulo
+- autor
+- anoPublicacao
+- emprestado
+
+
