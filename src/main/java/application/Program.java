@@ -33,21 +33,47 @@ public class Program {
             opcao = input.nextInt();
             switch (opcao) {
                 case 1:{ //Cadastrar livro
-                    System.out.println("Nome do livro:");
+                    String nome;
+                    do {
+                        System.out.print("Título do livro: ");
+                        nome = input.nextLine();
+                        if (nome.isBlank()) {
+                            System.out.println("O título do livro deve ser preenchido.");
+                        }
+                    } while (nome.isBlank());
+
+
+
+
+
+                    String autor;
+                    do {
+                        System.out.print("Autor: ");
+                        autor = input.nextLine();
+                        if (autor.isBlank()) {
+                            System.out.println("O autor deve ser preenchido.");
+                        }
+                    } while (autor.isBlank());
+
+
+
+
+
+                    int ano;
+                    do {
+                        System.out.print("Ano de publicação: ");
+                        ano = input.nextInt();
+                        if (ano < 1500) {
+                            System.out.println("O ano deve ser maior ou igual a 1500.");
+                        }
+                    } while (ano < 1500);
                     input.nextLine();
 
-                    String nome = input.nextLine();
 
-                    System.out.println("Nome do autor:");
-                    String autor = input.nextLine();
 
-                    System.out.println("Data de publicacao:");
-                    int data_publicacao = input.nextInt();
 
-                    Livro livro = new Livro(nome, autor, data_publicacao);
-
+                    Livro livro = new Livro(nome, autor, ano);
                     bibliotecaService.cadastrarLivro(livro);
-
                     break;
                 }
 

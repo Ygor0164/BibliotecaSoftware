@@ -12,12 +12,24 @@ public class BibliotecaService {
         this.livros = new ArrayList<>();
     }
 
-    public void cadastrarLivro(Livro livro){
-        this.livros.add(livro);
+    public void cadastrarLivro(Livro livro) {
+
+        for (Livro livros: livros) {
+            if (livros.getTitulo().equalsIgnoreCase(livro.getTitulo())) {
+                System.out.println("Já existe um livro com esse título.");
+                return;
+            }
+        }
+
+        livros.add(livro);
         System.out.println("Livro cadastrado com sucesso!");
     }
 
     public void removerLivro(String nome){
+        if (livros == null || livros.isEmpty()) {
+            System.out.println("Livro inexistente!");
+        }
+
         for (Livro livro : livros) {
             if (livro.getTitulo().equalsIgnoreCase(nome)) {
                 livros.remove(livro);
@@ -30,8 +42,16 @@ public class BibliotecaService {
     }
 
     public void emprestarLivro(String titulo) {
+        if (livros == null || livros.isEmpty()) {
+            System.out.println("Livro inexistente!");
+        }
+
         for (Livro livro : livros) {
             if (livro.getTitulo().equalsIgnoreCase(titulo)) {
+                if (livro.isEmprestado()) {
+                    System.out.println("O livro ja esta empretado.");
+                    break;
+                }
                 livro.emprestar();
                 System.out.println("Livro emprestado.");
                 break;
@@ -42,6 +62,11 @@ public class BibliotecaService {
     public void devolverLivro(String titulo) {
         for (Livro livro : livros) {
             if (livro.getTitulo().equalsIgnoreCase(titulo)) {
+                if (!livro.isEmprestado()) {
+                    System.out.println("O livro ja esta Disponivel.");
+                    break;
+                }
+
                 livro.devolver();
                 System.out.println("Livro devolvido.");
                 break;

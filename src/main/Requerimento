@@ -42,31 +42,31 @@ RF08 - Permitir pesquisar um livro pelo título. Future
 
 ## 5. Requisitos Não Funcionais
 
-RNF01 - O sistema deve ser executado em ambiente desktop utilizando Java.
+RNF01 - O sistema deve ser executado em ambiente desktop utilizando Java. OK
 
-RNF02 - O sistema deve armazenar os dados em memória utilizando ArrayList.
+RNF02 - O sistema deve armazenar os dados em memória utilizando ArrayList. OK
 
-RNF03 - O sistema deve utilizar Programação Orientada a Objetos.
+RNF03 - O sistema deve utilizar Programação Orientada a Objetos. OK
 
-RNF04 - O sistema deve apresentar um menu interativo no terminal.
+RNF04 - O sistema deve apresentar um menu interativo no terminal. OK
 
 ---
 
 ## 6. Regras de Negócio
 
-RN01 - O título do livro é obrigatório.
+RN01 - O título do livro é obrigatório. ok
 
-RN02 - O autor do livro é obrigatório.
+RN02 - O autor do livro é obrigatório. ok
 
-RN03 - O ano de publicação deve ser maior ou igual a 1500.
+RN03 - O ano de publicação deve ser maior ou igual a 1500. ok
 
-RN04 - Não permitir o cadastro de dois livros com o mesmo título.
+RN04 - Não permitir o cadastro de dois livros com o mesmo título. OK
 
-RN05 - Não permitir remover um livro que não esteja cadastrado.
+RN05 - Não permitir remover um livro que não esteja cadastrado. Ok
 
-RN06 - Não permitir emprestar um livro que já esteja emprestado.
+RN06 - Não permitir emprestar um livro que já esteja emprestado. OK
 
-RN07 - Não permitir devolver um livro que já esteja disponível.
+RN07 - Não permitir devolver um livro que já esteja disponível. Ok
 
 ---
 
