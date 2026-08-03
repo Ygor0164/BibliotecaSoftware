@@ -6,11 +6,18 @@ public class Livro {
     private int anoPublicacao;
     private boolean emprestado;
 
-    public Livro(String titulo, String autor, int anoPublicacao, boolean emprestado) {
+    public Livro(String titulo, String autor, int anoPublicacao) {
         this.titulo = titulo;
         this.autor = autor;
         this.anoPublicacao = anoPublicacao;
-        this.emprestado = emprestado;
+    }
+
+    public void emprestar(){
+        this.emprestado = true;
+    }
+
+    public void devolver(){
+        this.emprestado = false;
     }
 
     public String getTitulo() {
@@ -43,5 +50,15 @@ public class Livro {
 
     public void setEmprestado(boolean emprestado) {
         this.emprestado = emprestado;
+    }
+
+    @Override
+    public String toString() {
+        return "Livro{" +
+                "titulo='" + titulo + '\'' +
+                ", autor='" + autor + '\'' +
+                ", anoPublicacao=" + anoPublicacao +
+                ", emprestado=" + emprestado +
+                '}';
     }
 }

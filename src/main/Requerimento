@@ -22,9 +22,9 @@ Desenvolver um sistema para gerenciar o cadastro e o empréstimo de livros de um
 
 ## 4. Requisitos Funcionais
 
-RF01 - Permitir cadastrar um novo livro.
+RF01 - Permitir cadastrar um novo livro. Ok
 
-RF02 - Permitir remover um livro.
+RF02 - Permitir remover um livro. Ok
 
 RF03 - Permitir emprestar um livro.
 

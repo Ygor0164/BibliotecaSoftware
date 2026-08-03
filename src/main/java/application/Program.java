@@ -1,15 +1,21 @@
 package application;
 
+import entities.Livro;
+import service.BibliotecaService;
+
+import java.lang.ref.SoftReference;
 import java.util.Scanner;
 
 public class Program {
     static void main(String[] args) {
+        BibliotecaService bibliotecaService = new BibliotecaService();
         Scanner input = new Scanner(System.in);
         int opcao = -1;
+
         do {
             System.out.println("========= Biblioteca =========\n" +
                     "\n" +
-                    "1 - Adicionar livro\n" +
+                    "1 - Cadastrar livro\n" +
                     "\n" +
                     "2 - Remover livro\n" +
                     "\n" +
@@ -26,37 +32,58 @@ public class Program {
                     "0 - Sair");
             opcao = input.nextInt();
             switch (opcao) {
-                case 1:{ //
+                case 1:{ //Cadastrar livro
+                    System.out.println("Nome do livro:");
+                    input.nextLine();
+
+                    String nome = input.nextLine();
+
+                    System.out.println("Nome do autor:");
+                    String autor = input.nextLine();
+
+                    System.out.println("Data de publicacao:");
+                    int data_publicacao = input.nextInt();
+
+                    Livro livro = new Livro(nome, autor, data_publicacao);
+
+                    bibliotecaService.cadastrarLivro(livro);
 
                     break;
                 }
 
-                case 2:{ //
+                case 2:{ //Remover livro
+                    System.out.println("Nome do livro:");
+                    input.nextLine();
+                    String nome = input.nextLine();
+
+                    bibliotecaService.removerLivro(nome);
 
                     break;
                 }
 
-                case 3:{ //
+                case 3:{ //Emprestar livro
+
+
 
                     break;
                 }
 
-                case 4:{ //
+                case 4:{ //Devolver livro
 
                     break;
                 }
 
-                case 5:{ //
+                case 5:{ //Listar todos
+                    bibliotecaService.listarTodosLivros();
+                    break;
+                }
+
+                case 6:{ //Listar disponíveis
 
                     break;
                 }
 
-                case 6:{ //
-
-                    break;
-                }
-
-                case 7:{ //
+                case 7:{ //Listar emprestados
 
                     break;
                 }
