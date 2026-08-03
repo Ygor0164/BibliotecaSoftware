@@ -26,17 +26,17 @@ RF01 - Permitir cadastrar um novo livro. Ok
 
 RF02 - Permitir remover um livro. Ok
 
-RF03 - Permitir emprestar um livro.
+RF03 - Permitir emprestar um livro. Ok
 
-RF04 - Permitir devolver um livro.
+RF04 - Permitir devolver um livro. Ok
 
-RF05 - Permitir listar todos os livros cadastrados.
+RF05 - Permitir listar todos os livros cadastrados. Ok
 
-RF06 - Permitir listar apenas os livros disponíveis.
+RF06 - Permitir listar apenas os livros disponíveis. Ok
 
-RF07 - Permitir listar apenas os livros emprestados.
+RF07 - Permitir listar apenas os livros emprestados. OK
 
-RF08 - Permitir pesquisar um livro pelo título.
+RF08 - Permitir pesquisar um livro pelo título. Future
 
 ---
 

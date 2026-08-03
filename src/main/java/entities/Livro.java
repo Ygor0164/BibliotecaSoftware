@@ -12,12 +12,16 @@ public class Livro {
         this.anoPublicacao = anoPublicacao;
     }
 
-    public void emprestar(){
-        this.emprestado = true;
+    public void emprestar() {
+        if (!emprestado) {
+            emprestado = true;
+        }
     }
 
-    public void devolver(){
-        this.emprestado = false;
+    public void devolver() {
+        if (emprestado) {
+            emprestado = false;
+        }
     }
 
     public String getTitulo() {

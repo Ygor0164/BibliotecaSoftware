@@ -62,13 +62,21 @@ public class Program {
                 }
 
                 case 3:{ //Emprestar livro
+                    System.out.println("Nome do livro:");
+                    input.nextLine();
+                    String nome = input.nextLine();
 
-
+                    bibliotecaService.emprestarLivro(nome);
 
                     break;
                 }
 
                 case 4:{ //Devolver livro
+                    System.out.println("Nome do livro:");
+                    input.nextLine();
+                    String nome = input.nextLine();
+
+                    bibliotecaService.devolverLivro(nome);
 
                     break;
                 }
@@ -79,12 +87,12 @@ public class Program {
                 }
 
                 case 6:{ //Listar disponíveis
-
+                    bibliotecaService.listarLivrosDisponiveis();
                     break;
                 }
 
                 case 7:{ //Listar emprestados
-
+                    bibliotecaService.listarLivrosEmprestados();
                     break;
                 }
 
