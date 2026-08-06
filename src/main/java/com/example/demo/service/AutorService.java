@@ -4,6 +4,7 @@ import com.example.demo.entities.Autor;
 import com.example.demo.repository.AutorRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 
 
 @Service
@@ -19,4 +20,15 @@ public class AutorService {
         autorRepository.save(autor);
     }
 
+    public void removerAutor(int id){
+        autorRepository.deleteById(id);
     }
+
+    public void listarAutores(){
+        autorRepository.findAll().forEach(autor -> System.out.println(autor));
+    }
+
+    public AutorRepository getAutorRepository() {
+        return autorRepository;
+    }
+}

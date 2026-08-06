@@ -15,7 +15,7 @@ import java.util.Optional;
 import java.util.Scanner;
 
 @SpringBootApplication
-public class Demo1Application implements CommandLineRunner {
+public class Application implements CommandLineRunner {
 
     @Autowired
     private LivroRepository livroRepository;
@@ -30,7 +30,7 @@ public class Demo1Application implements CommandLineRunner {
     private AutorRepository autorRepository;
 
     public static void main(String[] args) {
-        SpringApplication.run(Demo1Application.class, args);
+        SpringApplication.run(Application.class, args);
     }
 
 
@@ -57,7 +57,7 @@ public class Demo1Application implements CommandLineRunner {
                     "\n" +
                     "7 - Listar emprestados\n" +
                     "\n" +
-                    "8 - Crie um autor\n" +
+                    "(8) -> Login Autor\n" +
                     "\n" +
                     "0 - Sair");
             opcao = input.nextInt();
@@ -147,15 +147,54 @@ public class Demo1Application implements CommandLineRunner {
                     break;
                 }
 
-                case 8: { // CRIAR UM AUTOR
-                    System.out.println("Nome do autor? ");
-                    input.nextLine();
+                case 8: {
+                    int opcao2 = -1;
 
-                    String nome = input.nextLine();
+                    do {
+                        System.out.println("========= Autor =========\n" +
+                                "\n" +
+                                "1 - Cadastrar Autor\n" +
+                                "\n" +
+                                "2 - Remover Autor\n" +
+                                "\n" +
+                                "3 - Listar Autor\n" +
+                                "\n" +
+                                "(0) <- Retornar");
+                        opcao2 = input.nextInt();
 
-                    autorService.cadastrarAutor(nome);
+                        switch (opcao2) {
+                            case 1:{// Cadastrar Autor
+                                System.out.println("Nome do autor? ");
+                                input.nextLine();
 
-                    break;
+                                String nome = input.nextLine();
+
+                                autorService.cadastrarAutor(nome);
+                                break;
+                            }
+                            case 2:{//Remover Autor
+                                System.out.println("Qual o id do autor? ");
+                                int idAutor = input.nextInt();
+
+                                autorService.removerAutor(idAutor);
+
+                                break;
+                            }
+                            case 3:{//Listar Autor
+                                autorService.listarAutores();
+                                break;
+                            }
+                            case 0:{
+                                System.out.println("Retornando...");
+                                break;
+                            }
+                            default:{
+                                System.out.println("Opcao invalida.");
+                                break;
+                            }
+                        }
+
+                    }while (opcao2 != 0);
 
                 }
 
