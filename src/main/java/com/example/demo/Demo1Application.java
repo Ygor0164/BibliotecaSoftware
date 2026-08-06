@@ -1,6 +1,9 @@
 package com.example.demo;
 
+import com.example.demo.entities.Autor;
 import com.example.demo.entities.Livro;
+import com.example.demo.repository.AutorRepository;
+import com.example.demo.service.AutorService;
 import com.example.demo.service.BibliotecaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -8,6 +11,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import com.example.demo.repository.LivroRepository;
 
+import java.util.Optional;
 import java.util.Scanner;
 
 @SpringBootApplication
@@ -18,6 +22,12 @@ public class Demo1Application implements CommandLineRunner {
 
     @Autowired
     private BibliotecaService bibliotecaService;
+
+    @Autowired
+    private AutorService autorService;
+
+    @Autowired
+    private AutorRepository autorRepository;
 
     public static void main(String[] args) {
         SpringApplication.run(Demo1Application.class, args);
@@ -47,6 +57,8 @@ public class Demo1Application implements CommandLineRunner {
                     "\n" +
                     "7 - Listar emprestados\n" +
                     "\n" +
+                    "8 - Crie um autor\n" +
+                    "\n" +
                     "0 - Sair");
             opcao = input.nextInt();
             switch (opcao) {
@@ -61,17 +73,6 @@ public class Demo1Application implements CommandLineRunner {
                     } while (nome.isBlank());
 
 
-                    String autor;
-                    do {
-                        System.out.print("Autor: ");
-                        autor = input.nextLine();
-                        if (autor.isBlank()) {
-                            System.out.println("O autor deve ser preenchido.");
-                        }
-                    } while (autor.isBlank());
-
-
-
                     int ano;
                     do {
                         System.out.print("Ano de publicação: ");
@@ -80,11 +81,27 @@ public class Demo1Application implements CommandLineRunner {
                             System.out.println("O ano deve ser maior ou igual a 1500.");
                         }
                     } while (ano < 1500);
-                    input.nextLine();
+
+                    int idAutor;
+                        System.out.print("Id do Autor: ");
+                        idAutor = input.nextInt();
+
+                    Optional<Autor> autor = autorRepository.findById(idAutor);
+
+                    if (autor.isPresent()) {
+                        Livro livro = new Livro(nome, ano);
+
+                        livro.setAutor(autor.get());
+
+                        bibliotecaService.cadastrarLivro(livro);
 
 
-                    Livro livro = new Livro(nome, autor, ano);
-                    bibliotecaService.cadastrarLivro(livro);
+
+                    }else {
+                        System.out.println("Autor nao encontrado. ");
+                        break;
+                    }
+
                     break;
                 }
 
@@ -128,6 +145,18 @@ public class Demo1Application implements CommandLineRunner {
                 case 7:{ //Listar emprestados
                     bibliotecaService.listarLivrosEmprestados();
                     break;
+                }
+
+                case 8: { // CRIAR UM AUTOR
+                    System.out.println("Nome do autor? ");
+                    input.nextLine();
+
+                    String nome = input.nextLine();
+
+                    autorService.cadastrarAutor(nome);
+
+                    break;
+
                 }
 
                 case 0:{ // SAIR

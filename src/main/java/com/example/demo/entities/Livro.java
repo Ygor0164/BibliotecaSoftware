@@ -11,13 +11,16 @@ public class Livro {
     private int id;
 
     private String titulo;
-    private String autor;
+
+    @ManyToOne
+    @JoinColumn(name = "autor_id")
+    private Autor autor;
+
     private int anoPublicacao;
     private boolean emprestado;
 
-    public Livro(String titulo, String autor, int anoPublicacao) {
+    public Livro(String titulo, int anoPublicacao) {
         this.titulo = titulo;
-        this.autor = autor;
         this.anoPublicacao = anoPublicacao;
     }
 
@@ -25,16 +28,8 @@ public class Livro {
 
     }
 
-    public void emprestar() {
-        if (!emprestado) {
-            emprestado = true;
-        }
-    }
-
-    public void devolver() {
-        if (emprestado) {
-            emprestado = false;
-        }
+    public int getId() {
+        return id;
     }
 
     public String getTitulo() {
@@ -45,11 +40,11 @@ public class Livro {
         this.titulo = titulo;
     }
 
-    public String getAutor() {
+    public Autor getAutor() {
         return autor;
     }
 
-    public void setAutor(String autor) {
+    public void setAutor(Autor autor) {
         this.autor = autor;
     }
 
@@ -74,7 +69,7 @@ public class Livro {
         return "Livro{" +
                 "id=" + id +
                 ", titulo='" + titulo + '\'' +
-                ", autor='" + autor + '\'' +
+                ", autor=" + autor +
                 ", anoPublicacao=" + anoPublicacao +
                 ", emprestado=" + emprestado +
                 '}';

@@ -1,6 +1,8 @@
 package com.example.demo.service;
 
+import com.example.demo.entities.Autor;
 import com.example.demo.entities.Livro;
+import com.example.demo.repository.AutorRepository;
 import com.example.demo.repository.LivroRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +13,7 @@ import java.util.Optional;
 public class BibliotecaService {
 
     LivroRepository livroRepository;
+    AutorRepository autorRepository;
 
     public BibliotecaService(LivroRepository livroRepository) {
         this.livroRepository = livroRepository;
@@ -95,4 +98,22 @@ public class BibliotecaService {
         }
         });
     }
+
+
+    public void adicionarLivro(int idAutor, Livro livro) {
+
+        Optional<Autor> autor = autorRepository.findById(idAutor);
+
+        if (autor.isPresent()) {
+            Autor autorEncontrado = autor.get();
+            livro.setAutor(autorEncontrado);
+            livroRepository.save(livro);
+            System.out.println("Livro cadastrado com sucesso!");
+
+        } else {
+            System.out.println("Autor não encontrado.");
+        }
+    }
+
+
 }
